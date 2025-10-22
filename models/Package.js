@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const PackageSchema = new mongoose.Schema(
   {
@@ -45,4 +45,6 @@ const PackageSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Package", PackageSchema);
+const Package = mongoose.model("Package", PackageSchema);
+
+export default Package;

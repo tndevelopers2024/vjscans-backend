@@ -1,6 +1,5 @@
-const express = require("express");
-const router = express.Router();
-const {
+import express from "express";
+import {
   bookVisit,
   getAllPatients,
   getPatientById,
@@ -9,60 +8,21 @@ const {
   updateVisitStatus,
   deletePatient,
   deleteVisit,
-} = require("../controllers/patientController");
+} from "../controllers/patientController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 
-const { protect, authorize } = require("../middleware/authMiddleware"); // optional if you have auth middleware
+const router = express.Router();
 
-// =======================
 // 🧍 PATIENT ROUTES
-// =======================
+router.get("/", protect, authorize("Admin", "Technician", "Receptionist", "Pathologist"), getAllPatients);
+router.get("/:id", protect, authorize("Admin", "Technician", "Receptionist", "Pathologist"), getPatientById);
+router.delete("/:id", protect, authorize("Admin"), deletePatient);
 
-// 🔹 Get all patients (Admin / Receptionist)
-router.get("/", protect, authorize("admin", "Technician","Receptionist", "Pathologist"), getAllPatients);
-
-// 🔹 Get one patient (with all visits)
-router.get("/:id", protect, authorize("admin", "Technician","Receptionist", "Pathologist"), getPatientById);
-
-// 🔹 Delete a patient
-router.delete("/:id", protect, authorize("admin"), deletePatient);
-
-// =======================
 // 🧾 VISIT ROUTES
-// =======================
+router.post("/book", bookVisit);
+router.get("/:patientId/visits", protect, authorize("Admin", "Receptionist", "Technician", "Pathologist"), getPatientVisits);
+router.get("/:patientId/visits/:visitId", protect, authorize("Admin", "Receptionist", "Technician", "Pathologist"), getVisitDetails);
+router.patch("/:patientId/visits/:visitId/status", protect, authorize("Admin", "Receptionist", "Technician", "Pathologist"), updateVisitStatus);
+router.delete("/:patientId/visits/:visitId", protect, authorize("Admin"), deleteVisit);
 
-// 🔹 Book a new visit (Online or Offline)
-router.post("/book", bookVisit); // open for public (for online booking form), you can protect if needed
-
-// 🔹 Get all visits for a single patient
-router.get(
-  "/:patientId/visits",
-  protect,
-  authorize("admin", "Receptionist", "Technician", "Pathologist"),
-  getPatientVisits
-);
-
-// 🔹 Get details of one specific visit
-router.get(
-  "/:patientId/visits/:visitId",
-  protect,
-  authorize("admin", "Receptionist", "Technician", "Pathologist"),
-  getVisitDetails
-);
-
-// 🔹 Update visit status (Collected / Processing / Report Ready)
-router.patch(
-  "/:patientId/visits/:visitId/status",
-  protect,
-  authorize("admin", "receptionist", "technician", "pathologist"),
-  updateVisitStatus
-);
-
-// 🔹 Delete a specific visit
-router.delete(
-  "/:patientId/visits/:visitId",
-  protect,
-  authorize("admin"),
-  deleteVisit
-);
-
-module.exports = router;
+export default router;

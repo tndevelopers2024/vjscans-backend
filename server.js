@@ -1,21 +1,40 @@
-require("dotenv").config();
-const express = require("express");
-const http = require("http");
-const path = require("path");
-const cors = require("cors");
-const helmet = require("helmet");
-const morgan = require("morgan");
-const cookieParser = require("cookie-parser");
-const rateLimit = require("express-rate-limit");
-const hpp = require("hpp");
-const colors = require("colors");
-const { Server } = require("socket.io");
-const fileUpload = require("express-fileupload"); // ✅ FIXED IMPORT
+import dotenv from "dotenv";
+dotenv.config();
+
+import express from "express";
+import http from "http";
+import path from "path";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import cookieParser from "cookie-parser";
+import rateLimit from "express-rate-limit";
+import hpp from "hpp";
+import colors from "colors";
+import { Server } from "socket.io";
+import fileUpload from "express-fileupload";
 
 // Custom modules
-const connectDB = require("./config/db");
-const errorHandler = require("./middleware/error");
-const sanitizeInput = require("./middleware/sanitizeInput");
+import connectDB from "./config/db.js";
+import errorHandler from "./middleware/error.js";
+import sanitizeInput from "./middleware/sanitizeInput.js";
+
+// Routes
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import patientRoutes from "./routes/patientRoutes.js";
+import visitRoutes from "./routes/visitRoutes.js";
+import sampleRoutes from "./routes/sampleRoutes.js";
+import processingRoutes from "./routes/processingRoutes.js";
+import reportRoutes from "./routes/reportRoutes.js";
+import auditRoutes from "./routes/auditRoutes.js";
+import testRoutes from "./routes/testRoutes.js";
+import packageRoutes from "./routes/packageRoutes.js";
+
+// For ES Modules __dirname equivalent
+import { fileURLToPath } from "url";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // ====================== Connect MongoDB ======================
 connectDB();
@@ -42,7 +61,9 @@ app.set("io", io);
 
 io.on("connection", (socket) => {
   console.log(`🟢 Socket connected: ${socket.id}`);
-  socket.on("disconnect", () => console.log(`🔴 Socket disconnected: ${socket.id}`));
+  socket.on("disconnect", () =>
+    console.log(`🔴 Socket disconnected: ${socket.id}`)
+  );
 });
 
 // ====================== CORS Configuration ======================
@@ -98,17 +119,6 @@ app.use("/reports", express.static(path.join(__dirname, "reports")));
 app.use("/public", express.static(path.join(__dirname, "public")));
 
 // ====================== API ROUTES ======================
-const authRoutes = require("./routes/authRoutes");
-const userRoutes = require("./routes/userRoutes");
-const patientRoutes = require("./routes/patientRoutes");
-const visitRoutes = require("./routes/visitRoutes");
-const sampleRoutes = require("./routes/sampleRoutes");
-const processingRoutes = require("./routes/processingRoutes");
-const reportRoutes = require("./routes/reportRoutes");
-const auditRoutes = require("./routes/auditRoutes");
-const testRoutes = require("./routes/testRoutes");
-const packageRoutes = require("./routes/packageRoutes");
-
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/patients", patientRoutes);
@@ -132,10 +142,11 @@ app.get("/", (req, res) => {
 app.use(errorHandler);
 
 // ====================== Start Server ======================
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5006;
 httpServer.listen(PORT, () => {
   console.log(
-    `🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`.yellow.bold
+    `🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`.yellow
+      .bold
   );
 });
 

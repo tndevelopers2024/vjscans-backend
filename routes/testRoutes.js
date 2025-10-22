@@ -1,15 +1,15 @@
-const express = require("express");
-const router = express.Router();
-const {
+import express from "express";
+import {
   createTest,
   getAllTests,
   getTestById,
   updateTest,
   deleteTest,
-} = require("../controllers/testController");
+} from "../controllers/testController.js";
 
-// CRUD routes
+const router = express.Router();
+
 router.route("/").get(getAllTests).post(createTest);
 router.route("/:id").get(getTestById).put(updateTest).delete(deleteTest);
 
-module.exports = router;
+export default router;

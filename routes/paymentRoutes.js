@@ -1,29 +1,21 @@
-const express = require('express');
-const router = express.Router();
-const {
+import express from "express";
+import {
   createOrder,
   verifyPayment,
   getUserPayments,
   createPurchaseOrder,
   updateAdminPaymentStatus,
   payOnly,
-} = require('../controllers/paymentController');
-const { protect,authorize } = require('../middleware/authMiddleware');
+} from "../controllers/paymentController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 
-// @route   POST /api/payment/order
-router.post('/order', protect, createOrder);
+const router = express.Router();
 
-// POST /api/payment/pay-only
-router.post('/pay-only', protect, payOnly);
+router.post("/order", protect, createOrder);
+router.post("/pay-only", protect, payOnly);
+router.patch("/update-admin-status", protect, authorize("Admin"), updateAdminPaymentStatus);
+router.post("/verify", protect, verifyPayment);
+router.get("/history", protect, getUserPayments);
+router.post("/purchase-order", protect, createPurchaseOrder);
 
-router.patch('/update-admin-status', protect, authorize('admin'), updateAdminPaymentStatus);
-
-// @route   POST /api/payment/verify
-router.post('/verify', protect, verifyPayment);
-
-// @route   GET /api/payment/history
-router.get('/history', protect, getUserPayments);
-
-router.post('/purchase-order', protect, createPurchaseOrder);
-
-module.exports = router;
+export default router;

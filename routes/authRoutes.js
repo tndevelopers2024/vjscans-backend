@@ -1,5 +1,5 @@
-const express = require("express");
-const {
+import express from "express";
+import {
   register,
   login,
   getMe,
@@ -8,8 +8,8 @@ const {
   forgotPassword,
   resetPassword,
   logout,
-} = require("../controllers/authController");
-const { protect, authorize } = require("../middleware/authMiddleware");
+} from "../controllers/authController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -22,4 +22,4 @@ router.post("/forgotpassword", forgotPassword);
 router.post("/resetpassword", resetPassword);
 router.get("/logout", protect, logout);
 
-module.exports = router;
+export default router;

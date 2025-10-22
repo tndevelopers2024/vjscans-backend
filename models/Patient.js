@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const VisitSchema = new mongoose.Schema(
   {
@@ -8,11 +8,14 @@ const VisitSchema = new mongoose.Schema(
       enum: ["Offline", "Online"],
       required: true,
     },
-    bookedBy: { type: String, enum: ["Patient", "Receptionist", "Admin"], default: "Patient" },
+    bookedBy: {
+      type: String,
+      enum: ["Patient", "Receptionist", "Admin"],
+      default: "Patient",
+    },
     visitDate: { type: Date, default: Date.now },
     tests: [{ type: mongoose.Schema.Types.ObjectId, ref: "Test" }],
     packages: [{ type: mongoose.Schema.Types.ObjectId, ref: "Package" }],
-    
     totalAmount: Number,
     discount: { type: Number, default: 0 },
     finalAmount: Number,
@@ -59,4 +62,6 @@ const PatientSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Patient", PatientSchema);
+const Patient = mongoose.model("Patient", PatientSchema);
+
+export default Patient;

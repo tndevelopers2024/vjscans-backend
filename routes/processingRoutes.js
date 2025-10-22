@@ -1,9 +1,9 @@
-const express = require("express");
-const { updateProcessing } = require("../controllers/processingController");
-const { protect, authorize } = require("../middleware/authMiddleware");
+import express from "express";
+import { updateProcessing } from "../controllers/processingController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 router.patch("/:sampleId", protect, authorize("Pathologist", "Admin", "Technician"), updateProcessing);
 
-module.exports = router;
+export default router;

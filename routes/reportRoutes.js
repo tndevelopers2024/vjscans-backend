@@ -1,15 +1,15 @@
-const express = require("express");
-const {
+import express from "express";
+import {
   uploadReport,
   uploadReportByVisit,
   getReportByToken,
-} = require("../controllers/reportController");
-const { protect, authorize } = require("../middleware/authMiddleware");
+} from "../controllers/reportController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/:sampleId/upload", protect, authorize("Pathologist",'Technician', "Admin"), uploadReport);
-router.post("/:patientId/visits/:visitId/upload", protect, authorize("Pathologist",'Technician', "Admin"), uploadReportByVisit);
+router.post("/:sampleId/upload", protect, authorize("Pathologist", "Technician", "Admin"), uploadReport);
+router.post("/:patientId/visits/:visitId/upload", protect, authorize("Pathologist", "Technician", "Admin"), uploadReportByVisit);
 router.get("/token/:token", getReportByToken);
 
-module.exports = router;
+export default router;

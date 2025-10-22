@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+import nodemailer from "nodemailer";
 
 const sendEmail = async (options) => {
   // Create transporter
@@ -7,8 +7,8 @@ const sendEmail = async (options) => {
     port: process.env.SMTP_PORT,
     auth: {
       user: process.env.SMTP_EMAIL,
-      pass: process.env.SMTP_PASSWORD
-    }
+      pass: process.env.SMTP_PASSWORD,
+    },
   });
 
   // Send email
@@ -17,10 +17,10 @@ const sendEmail = async (options) => {
     to: options.email,
     subject: options.subject,
     html: options.message,
-    attachments: options.attachments || []
+    attachments: options.attachments || [],
   };
 
   await transporter.sendMail(message);
 };
 
-module.exports = sendEmail;
+export default sendEmail;
